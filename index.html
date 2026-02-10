@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تنسيق النصوص العربية - Arabic Text Formatter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57cc99;
+            --accent-color: #ff9a3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2d4059;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* تخصيص الخطوط العربية */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+        
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+            line-height: 1.8;
+            letter-spacing: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section, .output-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .input-section:hover, .output-section:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .section-header i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section-header h2 {
+            color: var(--dark-color);
+            font-size: 1.6rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 400px;
+            padding: 20px;
+            border: 2px solid #e1e5eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.7;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 154, 60, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0f4a63;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #46b583;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #e6892e;
+            transform: translateY(-2px);
+        }
+
+        .formatted-output {
+            background-color: #f9f9f9;
+            border: 1px solid #e1e5eb;
+            border-radius: 10px;
+            padding: 25px;
+            height: 400px;
+            overflow-y: auto;
+            font-size: 1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .formatted-output h3 {
+            color: var(--primary-color);
+            margin: 15px 0 10px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .formatted-output ul, .formatted-output ol {
+            padding-right: 25px;
+            margin-bottom: 15px;
+        }
+
+        .formatted-output li {
+            margin-bottom: 8px;
+        }
+
+        .examples-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e1e5eb;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #f1f3f5;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .example-content {
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 10px;
+        }
+
+        .stat-box i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-box h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .error-correction {
+            background-color: #fff8f8;
+            border-right: 4px solid #ff6b6b;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .error-correction h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+        }
+
+        /* تخصيص التمرير */
+        .formatted-output::-webkit-scrollbar, .example-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .formatted-output::-webkit-scrollbar-track, .example-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .formatted-output::-webkit-scrollbar-thumb, .example-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .highlight {
+            background-color: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .corrected {
+            color: #27ae60;
+            text-decoration: line-through;
+        }
+
+        .correction {
+            color: #2980b9;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-language"></i>
+                <h1>منصة تنسيق النصوص العربية</h1>
+            </div>
+            <p class="subtitle">أدوات متقدمة لتنسيق وتحسين ومراجعة النصوص العربية مع تصحيح الأخطاء الإملائية والنحوية</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="section-header">
+                    <i class="fas fa-keyboard"></i>
+                    <h2>أدخل النص العربي هنا</h2>
+                </div>
+                <textarea id="inputText" placeholder="الصق النص العربي الذي تريد تنسيقه هنا...">ابني لي موقع من html , css , js 
+فكرته انه تدخل نص بدون حد كلمات طبعا بالعربية 
+انت تدخله كذا :
+1-اعادة بناء التسلسل الزمني: (بحسب الفقرات) 
+
+14 → 11 → 15 → 17 → 12 → 5 → 3 → 16 → 9 → 8 → 7 → 13 → 18 → 1 → 6
+2-التناقضات :
+تناقض بين الفقرة 16-17
+الموظف الاداري راى شخصاً لكن الحارس يؤكد عدم رؤيته لاي شخص 
+تناقض بين الفقرة 7-20
+مات بسبب توقف عضلة القلب لكن ليس لديه اي تاريخ مرضي في القلب 
+
+3- السيناريوهات المحتملة:
+قتل متعمد بادوية عبر الابر توقف القلب ليتبين كموت طبيعي
+الدلائل الداعمة للموقف : اثر وخز في الذراع اليسرى - توقف الكاميرات في وقت الحادثة -الموظف الاداري يشهد وجود احد والحارس ينفي ذلك مما يعني انه قد يكون شخص ما دخل خلسة او انه اتفق مع الحارس لانكار دخوله 
+الضعف: عدم وجود اي شيء يدل على مقاومة فكيف قام بوخز ابر لقتله دون مقاومة
+
+مؤامرة داخلية
+الدلائل الداعمة للموقف: تعطل الكاميرات - مفتاح احتياطي - كوب قهوة (قد يكون تم وضع ادوية تخدير توقف العضلات )
+الضعف: لو كانت مؤامرة لما حصل شجار على خلاف مالي لان هذا سيرمي التهم 
+
+4-السيناريو الاقوى :
+القتل المتعمد 
+
+5-تقرير للمدعي العام:
+
+تم العثور على المواطن سالم العتيبي متوفى داخل مكتبه بتاريخ 12 مارس في ظروف تشير إلى تدخل خارجي محتمل رغم أن سبب الوفاة المعلن هو توقف عضلة القلب 
+التحليل الزمني :
+20:32 مكالمة واردة من ماجد
+20:36 انتهاء المكالمة مع ماجد
+20:40 مغادرة ماجد للمبنى
+20:45 آخر وقت مؤكد لدخول أو خروج أشخاص
+20:47 مكالمة صادرة إلى رقم غير مسجل
+21:02 آخر تعديل على ملف مالي
+21:05 توقف كاميرات الممر
+21:10 وجود شخص داخل مكتب الضحية
+21:15 محاولة اتصال واردة غير مُجابة
+بين 20:50 و21:20 وقت الوفاة التقديري
+21:18 إعادة تشغيل الكاميرات يدويًا
+بعد الوفاة باب المكتب مغلق غير مقفل
+بعد الوفاة كرسي مقابل المكتب مائل للخلف
+بعد الوفاة توقف حاد في عضلة القلب
+بعد الوفاة وجود أثر وخز في الذراع اليسرى
+التناقضات: 
+اختلاف اقوال الشهود 
+عدم وجود تاريخ مرضي 
+الاستنتاج : 
+تشير مجمل الأدلة إلى أن الوفاة لم تكن طبيعية ويرجح أنها ناتجة عن تدخل متعمد باستخدام وسيلة لا تترك آثار مقاومة واضحة مع احتمال تواطؤ داخلي لتسهيل التنفيذ
+التوصيات:
+ 1.	استدعاء الشريك ماجد وإعادة استجوابه تفصيليًا
+	2.	تفريغ شامل لسجلات الكاميرات قبل وبعد التعطّل
+	3.	تحليل سموم متقدم لعينة الدم والقهوة
+	4.	تتبع الرقم غير المسجل 
+	5.	فحص بصمات الكوب، الكرسي والذراع المصابة
+	6.	التحقيق مع موظفي الاستقبال حول استخدام المفتاح الاحتياطي</textarea>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="formatBtn">
+                        <i class="fas fa-magic"></i> تنسيق النص
+                    </button>
+                    <button class="btn btn-secondary" id="correctBtn">
+                        <i class="fas fa-spell-check"></i> تصحيح الأخطاء
+                    </button>
+                    <button class="btn btn-accent" id="analyzeBtn">
+                        <i class="fas fa-chart-bar"></i> تحليل النص
+                    </button>
+                    <button class="btn" id="clearBtn" style="background-color: #e9ecef;">
+                        <i class="fas fa-broom"></i> مسح الكل
+                    </button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h2>النص المنسق والمصحح</h2>
+                </div>
+                <div class="formatted-output" id="formattedOutput">
+                    <p>سيظهر النص المنسق هنا بعد الضغط على زر "تنسيق النص"</p>
+                </div>
+                
+                <div id="errorCorrection" class="error-correction" style="display: none;">
+                    <h4><i class="fas fa-exclamation-triangle"></i> الأخطاء المصححة:</h4>
+                    <div id="correctionsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples-section">
+            <div class="section-header">
+                <i class="fas fa-book-open"></i>
+                <h2>أمثلة على النصوص المنسقة</h2>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" data-tab="crime">تحليل جنائي</button>
+                <button class="tab" data-tab="tech">تحقيق تقني</button>
+                <button class="tab" data-tab="literature">نص أدبي</button>
+            </div>
+            
+            <div class="example-content" id="crimeExample">
+                <h3>مهمة: إعادة بناء جريمة من الصفر</h3>
+                <p><strong>مدة المهمة:</strong> 24 ساعة</p>
+                
+                <hr>
+                
+                <h4>ملف القضية:</h4>
+                
+                <h5>أولاً: ملخص أولي</h5>
+                <p>بتاريخ 12 مارس الساعة 22:10، تم الإبلاغ عن العثور على المواطن، سالم العتيبي (42 سنة) متوفى داخل مكتبه الخاص في الطابق الثاني من شركته التجارية.</p>
+                <p>تم العثور عليه جالساً خلف مكتبه، مائلاً إلى اليمين، وبجانبه كوب قهوة.</p>
+                <p>لا توجد آثار كسر واضحة على باب المكتب.</p>
+                
+                <h5>ثانياً: وصف مسرح الجريمة</h5>
+                <ol>
+                    <li>باب المكتب كان مغلقاً عند وصول الموظفين، لكن غير مقفل بالمفتاح.</li>
+                    <li>النافذة الخلفية مغلقة من الداخل بإحكام.</li>
+                    <li>الكاميرات الداخلية في الممر توقفت عن التسجيل بين 21:05 و21:18 بسبب "خلل تقني".</li>
+                    <li>الهاتف المحمول للضحية كان على المكتب، وآخر اتصال صادر الساعة 20:47.</li>
+                    <li>حاسب الضحية مفتوح، وآخر تعديل على ملف مالي الساعة 21:02.</li>
+                    <li>لا توجد بعثرة في المكان، باستثناء كرسي مقابل المكتب كان مائلاً قليلاً للخلف.</li>
+                </ol>
+                
+                <h5>ثالثاً: التقرير الطبي الأولي</h5>
+                <ul>
+                    <li>الوفاة ناتجة عن توقف حاد في عضلة القلب.</li>
+                    <li>يوجد أثر وخز صغير في الذراع اليسرى.</li>
+                    <li>وقت الوفاة التقديري بين 20:50 و21:20.</li>
+                    <li>لا توجد علامات مقاومة واضحة على الجسم.</li>
+                </ul>
+            </div>
+            
+            <div class="example-content" id="techExample" style="display: none;">
+                <h3>اختبار تحليلي / مهمة تحقيق</h3>
+                <p><strong>مدة الإنجاز:</strong> 24 ساعة من إعلان المهمة</p>
+                
+                <hr>
+                
+                <h4>السيناريو:</h4>
+                <p>شركة تكنولوجيا صغيرة تعرضت لتسريب بيانات حساسة، التسريب حصل بين الساعة 8 مساءً و10 مساءً.</p>
+                
+                <h5>هناك 4 موظفين كانوا داخل المبنى في هذا الوقت:</h5>
+                <ol>
+                    <li>مصطفى / مهندس أنظمة</li>
+                    <li>حلا / مديرة مشاريع</li>
+                    <li>إياد / مسؤول أمن معلومات</li>
+                    <li>جليلة / موظفة دعم فني</li>
+                </ol>
+                
+                <h5>المعلومات المتوفرة:</h5>
+                <ul>
+                    <li>الدخول إلى غرفة السيرفر يحتاج بطاقة ممغنطة.</li>
+                    <li>سجلات الدخول تظهر أن:
+                        <ul>
+                            <li>مصطفى دخل الساعة 7:55 مساءً وخرج 8:10.</li>
+                            <li>حلا لم تدخل غرفة السيرفر إطلاقاً.</li>
+                            <li>إياد دخل الساعة 9:15 وخرج 9:40.</li>
+                            <li>جليلة دخلت الساعة 8:30 وخرجت 8:35.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="example-content" id="literatureExample" style="display: none;">
+                <h3>السلام عليكم ورحمة الله وبركاته،</h3>
+                <p>تعود فقرة الروايات لجريدة الشرطة (Police Gazette) مجدداً برواية عن شخصية لا تقف بصف العدالة ولا تحب الظلم في تركيبة عجيبة للص حيث يمارس الخداع ليصل إلى أهدافه في ظل مغامرات عديدة.</p>
+                
+                <h4>اسم الرواية:</h4>
+                <p><strong>مليارات أرسين لوبين</strong></p>
+                <p><em>صدرت الرواية لأول مرة عام 1939</em></p>
+                <p><strong>للكاتب الفرنسي:</strong> موريس لوبلان</p>
+                
+                <hr>
+                
+                <h4>ملخص الرواية:</h4>
+                <p>تدور الرواية حول اللص الذكي أرسين لوبين المعروف بقدرته على التخفي وخداع الشرطة والذي يسعى هذه المرة وراء ثروة ضخمة مخبأة منذ سنوات.</p>
+                <p>يستخدم لوبين ذكاءه وحيله المعتادة لتنفيذ سرقات معقدة دون اللجوء إلى العنف معتمداً على التخطيط الدقيق والتنكر.</p>
+                <p>مع تقدم الأحداث، تتشابك الخدع وتتعدد المفاجآت حيث ينسدل الستار عن الحقيقة ويظهر نزاع ليس لأجل المال فقط بل لأجل القوة أيضاً، ويجد القارئ نفسه أمام صراع ذهني بين لوبين والسلطات حيث ينجح في الإفلات منهم مرة بعد أخرى ليؤكد سمعته كلص نبيل يعتمد على الذكاء أكثر من القوة.</p>
+                
+                <h4>الأهداف التوعوية:</h4>
+                <ul>
+                    <li>إبراز قيمة الذكاء والتخطيد بدل العنف.</li>
+                    <li>توضيح أن المظهر قد يكون خادعاً.</li>
+                    <li>التشجيع على التفكير السريع وحسن التصرف.</li>
+                    <li>التحذير من الطمع الأعمى.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <i class="fas fa-text-height"></i>
+                <h3 id="wordCount">0</h3>
+                <p>عدد الكلمات</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-font"></i>
+                <h3 id="charCount">0</h3>
+                <p>عدد الحروف</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-clock"></i>
+                <h3 id="readTime">0</h3>
+                <p>دقيقة للقراءة</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="correctionCount">0</h3>
+                <p>أخطاء مصححة</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>منصة تنسيق النصوص العربية</h3>
+                    <p>أداة متكاملة لتنسيق وتحسين النصوص العربية مع تصحيح الأخطاء الإملائية والنحوية.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>الميزات</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><i class="fas fa-check"></i> تنسيق تلقائي للنصوص</li>
+                        <li><i class="fas fa-check"></i> تصحيح الأخطاء الإملائية</li>
+                        <li><i class="fas fa-check"></i> تحليل إحصائي للنص</li>
+                        <li><i class="fas fa-check"></i> دعم كامل للغة العربية</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>التقنيات المستخدمة</h3>
+                    <p>HTML5, CSS3, JavaScript</p>
+                    <p>خطوط عربية متوافقة</p>
+                    <p>تصميم متجاوب مع جميع الأجهزة</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 منصة تنسيق النصوص العربية. جميع الحقوق محفوظة.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const inputText = document.getElementById('inputText');
+        const formatBtn = document.getElementById('formatBtn');
+        const correctBtn = document.getElementById('correctBtn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const formattedOutput = document.getElementById('formattedOutput');
+        const errorCorrection = document.getElementById('errorCorrection');
+        const correctionsList = document.getElementById('correctionsList');
+        const tabs = document.querySelectorAll('.tab');
+        const exampleContents = document.querySelectorAll('.example-content');
+        
+        // إحصائيات
+        const wordCountEl = document.getElementById('wordCount');
+        const charCountEl = document.getElementById('charCount');
+        const readTimeEl = document.getElementById('readTime');
+        const correctionCountEl = document.getElementById('correctionCount');
+        
+        // بيانات الأخطاء الشائعة والتصحيحات
+        const commonErrors = {
+            // أخطاء إملائية
+            "ابني": "ابْنِي",
+            "بالتاكيد": "بالتأكيد",
+            "راي": "رأي",
+            "لاني": "لأني",
+            "لات": "لا ت",
+            "ممكن": "مُمكِن",
+            "يجب": "يجب",
+            "فية": "فيه",
+            "شئ": "شيء",
+            "لاء": "لا",
+            "لاي": "لأي",
+            "اي": "أي",
+            "لكن": "لكن",
+            "راى": "رأى",
+            "ايضا": "أيضاً",
+            "بعد": "بعد",
+            "دون": "دون",
+            "اثر": "أثر",
+            "احد": "أحد",
+            "ان": "أن",
+            "ادوية": "أدوية",
+            "ابر": "إبر",
+            "اليسرى": "اليسرى",
+            "بالتفصيل": "بالتفصيل",
+            "فقط": "فقط",
+            
+            // أخطاء نحوية
+            "تم العثور على": "عُثِرَ على",
+            "قام بوخز": "وخَزَ",
+            "ليس لديه": "ليس له",
+            "ليتبين": "ليتبيَّن",
+            "ليكون": "ليكون",
+            "لانكار": "لإنكار",
+            "لما حصل": "لأنه حصل",
+            "سيرمي": "سيُلقي",
+            
+            // أخطاء في التنقيط
+            "النص :": "النص:",
+            "كذا :": "كذا:",
+            "المحتملة:": "المحتملة:",
+            "الزمني :": "الزمني:",
+            "التناقضات :": "التناقضات:",
+            "المدعي العام:": "المدعي العام:",
+            
+            // أخطاء في الهمزات
+            "مساء": "مساءً",
+            "دخول": "دخول",
+            "خروج": "خروج",
+            "تسجيل": "تسجيل",
+            "تفصيليا": "تفصيلياً",
+            "طبيعيا": "طبيعياً",
+            "يدويا": "يدوياً",
+            "واضحة": "واضحة"
+        };
+        
+        // تنسيق التبويبات
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // إزالة النشاط من جميع التبويبات
+                tabs.forEach(t => t.classList.remove('active'));
+                // إضافة النشاط للتبويب المحدد
+                tab.classList.add('active');
+                
+                // إخفاء جميع المحتويات
+                exampleContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+                
+                // إظهار المحتوى المحدد
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId + 'Example').style.display = 'block';
+            });
+        });
+        
+        // وظيفة تنسيق النص
+        formatBtn.addEventListener('click', () => {
+            let text = inputText.value.trim();
+            if (!text) {
+                alert('الرجاء إدخال نص لتنسيقه');
+                return;
+            }
+            
+            // تحديث الإحصائيات أولاً
+            updateStats(text);
+            
+            // تطبيق التنسيقات الأساسية
+            let formattedText = applyFormatting(text);
+            
+            // عرض النص المنسق
+            formattedOutput.innerHTML = formattedText;
+            
+            // إخفاء قسم تصحيح الأخطاء
+            errorCorrection.style.display = 'none';
+            
+            // إظهار رسالة نجاح
+            showNotification('تم تنسيق النص بنجاح!', 'success');
+        });
+        
+        // وظيفة تصحيح الأخطاء
+        correctBtn.addEventListener('click', () => {
+            let text = inputText.value.trim();
+            if (!text) {
+                alert('الرجاء إدخال نص لتصحيحه');
+                return;
+            }
+            
+            // تصحيح الأخطاء
+            const correctionResult = correctText(text);
+            
+            // تحديث الإحصائيات
+            updateStats(correctionResult.correctedText);
+            
+            // عرض النص المصحح
+            formattedOutput.innerHTML = applyFormatting(correctionResult.correctedText);
+            
+            // عرض الأخطاء المصححة إذا وجدت
+            if (correctionResult.corrections.length > 0) {
+                correctionsList.innerHTML = '';
+                correctionResult.corrections.forEach(correction => {
+                    const correctionItem = document.createElement('div');
+                    correctionItem.style.padding = '8px 0';
+                    correctionItem.style.borderBottom = '1px solid #eee';
+                    correctionItem.innerHTML = `
+                        <span class="corrected">${correction.error}</span> 
+                        <i class="fas fa-arrow-left" style="color: #ccc; margin: 0 10px;"></i>
+                        <span class="correction">${correction.correction}</span>
+                    `;
+                    correctionsList.appendChild(correctionItem);
+                });
+                errorCorrection.style.display = 'block';
+                correctionCountEl.textContent = correctionResult.corrections.length;
+            } else {
+                errorCorrection.style.display = 'none';
+                correctionCountEl.textContent = '0';
+            }
+            
+            // إظهار رسالة نجاح
+            showNotification(`تم تصحيح ${correctionResult.corrections.length} خطأ`, 'success');
+        });
+        
+        // وظيفة تحليل النص
+        analyzeBtn.addEventListener('click', () => {
+            let text = inputText.value.trim();
+            if (!text) {
+                alert('الرجاء إدخال نص لتحليله');
+                return;
+            }
+            
+            // تحديث الإحصائيات
+            updateStats(text);
+            
+            // إنشاء تقرير تحليل
+            const analysisReport = generateAnalysisReport(text);
+            
+            // عرض تقرير التحليل
+            formattedOutput.innerHTML = analysisReport;
+            
+            // إخفاء قسم تصحيح الأخطاء
+            errorCorrection.style.display = 'none';
+            
+            // إظهار رسالة نجاح
+            showNotification('تم تحليل النص بنجاح!', 'success');
+        });
+        
+        // وظيفة مسح النص
+        clearBtn.addEventListener('click', () => {
+            inputText.value = '';
+            formattedOutput.innerHTML = '<p>سيظهر النص المنسق هنا بعد الضغط على زر "تنسيق النص"</p>';
+            errorCorrection.style.display = 'none';
+            
+            // إعادة تعيين الإحصائيات
+            wordCountEl.textContent = '0';
+            charCountEl.textContent = '0';
+            readTimeEl.textContent = '0';
+            correctionCountEl.textContent = '0';
+            
+            // إظهار رسالة
+            showNotification('تم مسح النص بنجاح', 'info');
+        });
+        
+        // وظيفة تطبيق التنسيقات على النص
+        function applyFormatting(text) {
+            // 1. استبدال العلامات الأساسية
+            text = text.replace(/\n\s*\n\s*\n/g, '\n\n'); // تقليل الأسطر الفارغة المتتالية
+            
+            // 2. تنسيق العناوين
+            text = text.replace(/^(مهمة:|السيناريو:|التوصيات:|الاستنتاج:|التحليل الزمني:|التناقضات:)/gm, '<h3 style="color: #1a5f7a; margin-top: 15px;">$1</h3>');
+            text = text.replace(/^(أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً)/gm, '<h4 style="color: #2d4059; margin-top: 12px;">$1</h4>');
+            text = text.replace(/^(\d+)-/gm, '<h5 style="color: #ff9a3c; margin-top: 10px;">$1</h5>');
+            
+            // 3. تنسيق القوائم المرقمة
+            text = text.replace(/^(\d+\.\s+.*)$/gm, '<li>$1</li>');
+            
+            // 4. تنسيق التواريخ والأوقات
+            text = text.replace(/(\d{1,2}:\d{2})/g, '<span style="background-color: #f0f7ff; padding: 2px 5px; border-radius: 3px;">$1</span>');
+            
+            // 5. تنسيق الأرقام والتسلسلات
+            text = text.replace(/(\d+)\s*→\s*(\d+)/g, '<span style="font-weight: bold; color: #c0392b;">$1 → $2</span>');
+            
+            // 6. تنسيق الفقرات
+            let paragraphs = text.split('\n\n');
+            let formattedParagraphs = [];
+            
+            paragraphs.forEach(para => {
+                if (para.trim()) {
+                    // إذا كان الفقرة تبدأ برقم أو نقطة
+                    if (/^\d+[-.]/.test(para) || /^[-*•]/.test(para)) {
+                        formattedParagraphs.push(`<p style="padding-right: 20px;">${para}</p>`);
+                    } 
+                    // إذا كان الفقرة تحتوي على نقطتين (:) في بدايتها
+                    else if (/^[^:]+:\s*$/.test(para)) {
+                        formattedParagraphs.push(`<p style="font-weight: bold; color: #1a5f7a;">${para}</p>`);
+                    }
+                    // فقرة عادية
+                    else {
+                        formattedParagraphs.push(`<p>${para}</p>`);
+                    }
+                }
+            });
+            
+            return formattedParagraphs.join('');
+        }
+        
+        // وظيفة تصحيح الأخطاء في النص
+        function correctText(text) {
+            let corrections = [];
+            let correctedText = text;
+            
+            // البحث عن الأخطاء الشائعة وتصحيحها
+            for (const [error, correction] of Object.entries(commonErrors)) {
+                const regex = new RegExp(`\\b${error}\\b`, 'gi');
+                if (regex.test(correctedText)) {
+                    corrections.push({ error, correction });
+                    correctedText = correctedText.replace(regex, correction);
+                }
+            }
+            
+            // تصحيح الهمزات في نهاية الكلمات
+            correctedText = correctedText.replace(/(\S)(مساء|صباح|ظهرا|ليلا)\b/g, '$1ً');
+            
+            // تصحيح المسافات قبل النقطتين
+            correctedText = correctedText.replace(/\s*:\s*/g, ': ');
+            
+            // إضافة مسافة بعد الفواصل
+            correctedText = correctedText.replace(/,(\S)/g, ', $1');
+            
+            return {
+                correctedText,
+                corrections
+            };
+        }
+        
+        // وظيفة إنشاء تقرير تحليل النص
+        function generateAnalysisReport(text) {
+            // حساب الإحصائيات
+            const words = text.split(/\s+/).filter(word => word.length > 0);
+            const characters = text.replace(/\s/g, '').length;
+            const sentences = text.split(/[.!?؟]+/).filter(s => s.trim().length > 0);
+            const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+            
+            // البحث عن الكلمات المفتاحية
+            const commonWords = {};
+            words.forEach(word => {
+                const cleanWord = word.replace(/[.,;:!?()"-]/g, '').toLowerCase();
+                if (cleanWord.length > 3) {
+                    commonWords[cleanWord] = (commonWords[cleanWord] || 0) + 1;
+                }
+            });
+            
+            // ترتيب الكلمات حسب التكرار
+            const sortedWords = Object.entries(commonWords)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+            
+            // إنشاء التقرير
+            let report = `
+                <h3 style="color: #1a5f7a; text-align: center; margin-bottom: 20px;">تقرير تحليل النص</h3>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <h4 style="color: #2d4059; margin-bottom: 10px;">الإحصائيات الأساسية</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 5px 0;"><i class="fas fa-font" style="color: #57cc99; margin-left: 10px;"></i> عدد الكلمات: <strong>${words.length}</strong></li>
+                        <li style="padding: 5px 0;"><i class="fas fa-text-height" style="color: #57cc99; margin-left: 10px;"></i> عدد الحروف (بدون مسافات): <strong>${characters}</strong></li>
+                        <li style="padding: 5px 0;"><i class="fas fa-paragraph" style="color: #57cc99; margin-left: 10px;"></i> عدد الفقرات: <strong>${paragraphs.length}</strong></li>
+                        <li style="padding: 5px 0;"><i class="fas fa-sentence" style="color: #57cc99; margin-left: 10px;"></i> عدد الجمل: <strong>${sentences.length}</strong></li>
+                        <li style="padding: 5px 0;"><i class="fas fa-clock" style="color: #57cc99; margin-left: 10px;"></i> وقت القراءة المقدر: <strong>${Math.ceil(words.length / 200)} دقيقة</strong></li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <h4 style="color: #2d4059; margin-bottom: 10px;">الكلمات الأكثر تكراراً</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            `;
+            
+            sortedWords.forEach(([word, count], index) => {
+                const color = index < 3 ? '#ff9a3c' : '#1a5f7a';
+                const size = 16 + (sortedWords.length - index) * 2;
+                report += `
+                    <span style="background: white; padding: 5px 10px; border-radius: 20px; border: 1px solid #ddd; font-size: ${size}px; color: ${color};">
+                        ${word} (${count})
+                    </span>
+                `;
+            });
+            
+            report += `
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #2d4059; margin-bottom: 10px;">توصيات لتحسين النص</h4>
+                    <ul style="padding-right: 20px;">
+                        <li style="margin-bottom: 8px;">استخدم علامات الترقيم بشكل صحيح لتحسين وضوح النص.</li>
+                        <li style="margin-bottom: 8px;">قسّم النص الطويل إلى فقرات قصيرة لسهولة القراءة.</li>
+                        <li style="margin-bottom: 8px;">راجع الأخطاء الإملائية باستخدام أداة التصحيح التلقائي.</li>
+                        <li style="margin-bottom: 8px;">استخدم العناوين الفرعية لتنظيم المحتوى بشكل أفضل.</li>
+                        <li style="margin-bottom: 8px;">تأكد من تطابق الأزمنة والأفعال في النص.</li>
+                    </ul>
+                </div>
+            `;
+            
+            return report;
+        }
+        
+        // وظيفة تحديث الإحصائيات
+        function updateStats(text) {
+            // عدد الكلمات
+            const words = text.split(/\s+/).filter(word => word.length > 0);
+            wordCountEl.textContent = words.length;
+            
+            // عدد الحروف
+            const characters = text.replace(/\s/g, '').length;
+            charCountEl.textContent = characters;
+            
+            // وقت القراءة المقدر (بمعدل 200 كلمة في الدقيقة)
+            const readTime = Math.ceil(words.length / 200);
+            readTimeEl.textContent = readTime;
+        }
+        
+        // وظيفة عرض الإشعارات
+        function showNotification(message, type) {
+            // إنصراف عنصر الإشعار
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.left = '20px';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '8px';
+            notification.style.color = 'white';
+            notification.style.fontWeight = 'bold';
+            notification.style.zIndex = '1000';
+            notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            notification.style.transition = 'all 0.3s ease';
+            
+            if (type === 'success') {
+                notification.style.backgroundColor = '#57cc99';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = '#ff6b6b';
+            } else {
+                notification.style.backgroundColor = '#1a5f7a';
+            }
+            
+            // إضافة الإشعار إلى الصفحة
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 3 ثوان
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(-20px)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // تحميل النص الافتراضي في الناتج عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats(inputText.value);
+        });
+        
+        // تحديث الإحصائيات عند الكتابة
+        inputText.addEventListener('input', () => {
+            updateStats(inputText.value);
+        });
+    </script>
+</body>
+</html>
